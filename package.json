@@ -41,5 +41,13 @@
     "quota",
     "credits"
   ],
-  "author": "dsh-commandcode-models-quota contributors"
+  "author": "GlNooBGl",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/GlNooBGl/dsh-commandcode-models-quota.git"
+  },
+  "homepage": "https://github.com/GlNooBGl/dsh-commandcode-models-quota#readme",
+  "bugs": {
+    "url": "https://github.com/GlNooBGl/dsh-commandcode-models-quota/issues"
+  }
 }
