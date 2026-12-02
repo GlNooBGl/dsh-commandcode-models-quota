@@ -1,0 +1,45 @@
+{
+  "name": "dsh-commandcode-models-quota",
+  "version": "1.0.10",
+  "type": "module",
+  "description": "Command Code per-model remaining quota for DeepSeek Harness: a floating capsule that expands into a per-model credit breakdown.",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "report.js",
+    "models.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md"
+  ],
+  "engines": {
+    "dsh": ">=0.2.0 <0.3.0",
+    "node": ">=20"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true
+    }
+  },
+  "license": "MIT",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "commandcode",
+    "quota",
+    "credits"
+  ],
+  "author": "dsh-commandcode-models-quota contributors"
+}
