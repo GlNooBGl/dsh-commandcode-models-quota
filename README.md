@@ -29,7 +29,7 @@ dsh plugin add dsh-commandcode-models-quota
 **方式三：GitHub 直装**
 
 ```bash
-dsh plugin add github:<user>/dsh-commandcode-models-quota
+dsh plugin add github:GlNooBGl/dsh-commandcode-models-quota
 ```
 
 卸载：插件管理器里移除，或 `dsh plugin remove dsh-commandcode-models-quota`。
