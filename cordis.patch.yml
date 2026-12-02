@@ -4,7 +4,7 @@
 # floating capsule is the Client half of the same package.
 - insert:
     - id: commandcode-models-quota
-      name: '@local/dsh-commandcode-models-quota'
+      name: 'dsh-commandcode-models-quota'
       config:
         apiBase: https://api.commandcode.ai
         # Credential name resolved from the DSH credential store / environment.
