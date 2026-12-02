@@ -1,0 +1,20 @@
+# Command Code per-model quota bundle patch.
+#
+# Inserts the Host row that serves the derived per-model quota report. The
+# floating capsule is the Client half of the same package.
+- insert:
+    - id: commandcode-models-quota
+      name: '@local/dsh-commandcode-models-quota'
+      config:
+        apiBase: https://api.commandcode.ai
+        # Credential name resolved from the DSH credential store / environment.
+        apiKeyEnv: COMMAND_CODE_API_KEY
+        # Force a plan id when subscription detection is wrong (empty = detect).
+        planOverride: ''
+        # Model shown in the collapsed capsule and at the top of the panel.
+        primaryModel: deepseek/deepseek-v4.1-flash
+        cacheMs: 45000
+        timeoutMs: 12000
+        # Per-model monthly allowance overrides in USD, keyed by model id.
+        # modelAllowances:
+        #   deepseek/deepseek-v4.1-flash: 100

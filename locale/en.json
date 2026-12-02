@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Command Code per-model quota",
+    "description": "Adds a floating quota capsule near the bottom-right corner showing the primary model's remaining amount. Click it to expand a per-model remaining list plus the shared monthly pool and 5-hour/weekly windows. Amounts come from the Command Code account API and are estimated from each model's monthly allowance."
+  }
+}
