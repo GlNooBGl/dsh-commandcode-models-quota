@@ -41,6 +41,8 @@ window.__ModuleLoader__.load({
       fiveHour: '5 小时',
       weekly: '每周',
       reset: '重置',
+      today: '今天',
+      tomorrow: '明天',
       updated: '更新于',
       refresh: '刷新',
       close: '关闭',
@@ -88,6 +90,8 @@ window.__ModuleLoader__.load({
       fiveHour: '5-hour',
       weekly: 'Weekly',
       reset: 'resets',
+      today: 'today',
+      tomorrow: 'tomorrow',
       updated: 'Updated',
       refresh: 'Refresh',
       close: 'Close',
@@ -167,24 +171,43 @@ window.__ModuleLoader__.load({
       return (hour >= 1 && hour < 4) || (hour >= 6 && hour < 10)
     }
 
+    const pad2 = (value) => String(value).padStart(2, '0')
+
+    /** Local 24-hour clock, independent of the browser locale's hour cycle. */
     function formatTime(timestamp) {
       const value = typeof timestamp === 'number' ? timestamp : Date.parse(timestamp)
       if (!Number.isFinite(value)) return ''
-      try {
-        return new Date(value).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' })
-      } catch {
-        return new Date(value).toISOString().slice(11, 16)
-      }
+      const date = new Date(value)
+      return `${pad2(date.getHours())}:${pad2(date.getMinutes())}`
     }
 
     function formatDate(timestamp) {
       const value = typeof timestamp === 'number' ? timestamp : Date.parse(timestamp)
       if (!Number.isFinite(value)) return ''
-      try {
-        return new Date(value).toLocaleDateString(undefined, { month: '2-digit', day: '2-digit' })
-      } catch {
-        return new Date(value).toISOString().slice(5, 10)
-      }
+      const date = new Date(value)
+      return `${pad2(date.getMonth() + 1)}-${pad2(date.getDate())}`
+    }
+
+    /** Whole-day distance between two local dates, so DST shifts stay correct. */
+    function dayOffset(timestamp) {
+      const target = new Date(timestamp)
+      const today = new Date()
+      const startOf = (date) => new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime()
+      return Math.round((startOf(target) - startOf(today)) / 86400000)
+    }
+
+    /**
+     * Reset countdown label: 24-hour clock, with a date whenever the reset is
+     * not today. A next-day 5-hour reset therefore reads "tomorrow 03:20".
+     */
+    function formatReset(timestamp, tr) {
+      const value = typeof timestamp === 'number' ? timestamp : Date.parse(timestamp)
+      if (!Number.isFinite(value)) return ''
+      const offset = dayOffset(value)
+      const clock = formatTime(value)
+      if (offset === 0) return `${tr('today')} ${clock}`
+      if (offset === 1) return `${tr('tomorrow')} ${clock}`
+      return `${formatDate(value)} ${clock}`
     }
 
     function fillWidth(percent) {
@@ -449,7 +472,7 @@ window.__ModuleLoader__.load({
               h(
                 'div',
                 { className: 'ccm-window-meta' },
-                window.exceeded ? tr('exceeded') : window.resetAt ? `${tr('reset')} ${formatTime(window.resetAt)}` : '',
+                window.exceeded ? tr('exceeded') : window.resetAt ? `${tr('reset')} ${formatReset(window.resetAt, tr)}` : '',
               ),
             )
 
