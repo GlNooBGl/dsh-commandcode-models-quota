@@ -31,7 +31,7 @@ window.Element.prototype.getBoundingClientRect = function () {
 const now = Date.now()
 const payload = {
   ok: true,
-  version: '1.0.14',
+  version: '1.0.15',
   fetchedAt: new Date(now).toISOString(),
   plan: { id: 'individual-goat', name: 'GOAT', credits: 70, source: 'detected', known: true },
   pool: { remaining: 68.6, total: 70, used: 1.4, percent: 2, remainingPercent: 98, remainingUsd: 98, totalUsd: 100, usedUsd: 2, purchased: 0, free: 0, belowThreshold: false },
@@ -87,7 +87,9 @@ await act(async () => { fab.dispatchEvent(new window.MouseEvent('click', { bubbl
 const panel = document.querySelector('.ccm-panel')
 const text = panel.textContent.replace(/\s+/g, ' ').trim()
 
-check('version in header', text.includes('v1.0.14'))
+const verLink = document.querySelector('.ccm-ver')
+check('version in header', text.includes('v1.0.15'))
+check('version links to GitHub', verLink instanceof window.HTMLAnchorElement && verLink.href === 'https://github.com/GlNooBGl/dsh-commandcode-models-quota' && verLink.target === '_blank')
 check('24h reset with date', /\d{2}-\d{2} \d{2}:\d{2}/.test(text) && !/\b(AM|PM)\b/.test(text))
 check('5h tomorrow reset', text.includes('tomorrow'))
 check('fixed cards', document.querySelectorAll('.ccm-fixed > .ccm-card').length === 3)
