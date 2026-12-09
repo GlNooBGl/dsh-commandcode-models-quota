@@ -486,7 +486,12 @@ window.__ModuleLoader__.load({
             'div',
             { className: 'ccm-head-text' },
             h('div', { className: 'ccm-head-title' }, tr('title')),
-            h('div', { className: 'ccm-head-sub' }, planName),
+            h(
+              'div',
+              { className: 'ccm-head-sub' },
+              planName,
+              report && report.version ? h('span', { className: 'ccm-ver' }, ` · v${report.version}`) : null,
+            ),
           ),
           h(
             'div',
@@ -814,6 +819,7 @@ window.__ModuleLoader__.load({
       .ccm-head{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:2px 2px 10px}
       .ccm-head-title{font-size:14px;font-weight:700}
       .ccm-head-sub{font-size:11px;color:var(--dsw-alias-label-secondary);margin-top:2px}
+      .ccm-ver{font-variant-numeric:tabular-nums;opacity:.85}
       .ccm-head-actions{display:flex;gap:2px}
       .ccm-icon{width:26px;height:26px;border:0;border-radius:7px;background:transparent;color:var(--dsw-alias-label-secondary);cursor:pointer;display:grid;place-items:center;font:inherit;font-size:13px;line-height:1;padding:0}
       .ccm-icon:hover:not(:disabled){background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-primary)}
@@ -907,6 +913,20 @@ window.__ModuleLoader__.load({
         .ccm-models-rows{max-height:150px}
         .ccm-foot{margin-top:6px}
         .ccm-foot-tools{padding-top:4px}
+      }
+      /* Short viewports: the fixed sections no longer fit, so the whole panel
+         becomes one scroll area. The title bar stays visible while scrolling. */
+      @media (max-height: 780px){
+        .ccm-panel{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;max-height:calc(100vh - 276px)}
+        .ccm-head{position:sticky;top:0;z-index:3;background:var(--dsw-alias-bg-base);padding-bottom:8px}
+        .ccm-fixed,.ccm-card-models,.ccm-foot,.ccm-foot-tools{flex:none}
+        .ccm-models-rows{max-height:none;overflow:visible}
+        .ccm-foot{margin-top:6px}
+      }
+      @media (max-height: 620px){
+        .ccm-panel{padding:8px;max-height:calc(100vh - 250px)}
+        .ccm-card{padding:7px 9px;margin-bottom:5px}
+        .ccm-big b{font-size:17px}
       }
       @media (max-width: 640px){.ccm-root{right:10px;bottom:220px}.ccm-panel{width:calc(100vw - 20px);max-height:calc(100vh - 310px)}.ccm-fab{width:196px}}
     `
