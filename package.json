@@ -1,6 +1,6 @@
 {
   "name": "dsh-commandcode-models-quota",
-  "version": "1.0.12",
+  "version": "1.0.14",
   "type": "module",
   "description": "Command Code per-model remaining quota for DeepSeek Harness: a floating capsule that expands into a per-model credit breakdown.",
   "exports": {
@@ -13,6 +13,7 @@
     "index.js",
     "report.js",
     "models.js",
+    "vision-fix.js",
     "client.js",
     "cordis.patch.yml",
     "locale/*.json",
