@@ -490,7 +490,19 @@ window.__ModuleLoader__.load({
               'div',
               { className: 'ccm-head-sub' },
               planName,
-              report && report.version ? h('span', { className: 'ccm-ver' }, ` · v${report.version}`) : null,
+              report && report.version
+                ? h(
+                    'a',
+                    {
+                      className: 'ccm-ver',
+                      href: 'https://github.com/GlNooBGl/dsh-commandcode-models-quota',
+                      target: '_blank',
+                      rel: 'noreferrer',
+                      title: 'GitHub · dsh-commandcode-models-quota',
+                    },
+                    ` · v${report.version}`,
+                  )
+                : null,
             ),
           ),
           h(
@@ -819,7 +831,8 @@ window.__ModuleLoader__.load({
       .ccm-head{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:2px 2px 10px}
       .ccm-head-title{font-size:14px;font-weight:700}
       .ccm-head-sub{font-size:11px;color:var(--dsw-alias-label-secondary);margin-top:2px}
-      .ccm-ver{font-variant-numeric:tabular-nums;opacity:.85}
+      .ccm-ver{color:inherit;text-decoration:none;font-variant-numeric:tabular-nums;opacity:.9;border-bottom:1px dotted var(--dsw-alias-label-tertiary);cursor:pointer}
+      .ccm-ver:hover{opacity:1;border-bottom-color:var(--dsw-alias-label-secondary);color:var(--dsw-alias-label-primary)}
       .ccm-head-actions{display:flex;gap:2px}
       .ccm-icon{width:26px;height:26px;border:0;border-radius:7px;background:transparent;color:var(--dsw-alias-label-secondary);cursor:pointer;display:grid;place-items:center;font:inherit;font-size:13px;line-height:1;padding:0}
       .ccm-icon:hover:not(:disabled){background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-primary)}
